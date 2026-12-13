@@ -65,12 +65,12 @@ The toolchain is pinned in `rust-toolchain.toml`, with the `wasm32-wasip2` targe
 and pack it into `dist/`, run:
 
 ```sh
-python3 tools/pack.py soundcore
+python3 tools/pack.py playback-controls
 ```
 
-`tools/pack.py` with no names packs every plugin in the tree, upstream ones included, into
-`dist/<plugin>-<version>.noriplugin`. To try one, install the file in nori with **Install from file** on
-the **Get plugins** page.
+Packages are written to `dist/<plugin>-<version>.noriplugin`. Pass plugin names explicitly if your
+checkout retains upstream source directories outside this workspace. To try one, install the file in
+nori with **Install from file** on the **Get plugins** page.
 
 ## Pack and test the personal packages
 
