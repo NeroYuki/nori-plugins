@@ -1,0 +1,244 @@
+{
+  "name": "NeroYuki's Nori plugins",
+  "plugins": [
+    {
+      "id": "fm.nori.personal.lyrics-controls",
+      "name": "Lyrics controls",
+      "about": "Turn lyrics on or off on your own Octo-Fiesta server, from one switch.",
+      "points": [
+        "lifecycle"
+      ],
+      "imports": [
+        "http",
+        "log",
+        "notices",
+        "rows",
+        "session",
+        "types"
+      ],
+      "net": [
+        "*",
+        "lan"
+      ],
+      "category": "playback",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-13",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.1.0/lyrics-controls-0.1.0.noriplugin",
+          "sha256": "5b29f4ca71afe703dc06d2b16e7450a66641d04a85541e76f328529d456131a0",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "3a4b13acd2ac9e0831de638cee4e6d9e8fcb5be17a54b143027fd217ca5e2b6a0cc20e8687552490f08e974e10be622a5449809926dd7b2871f66741ba1c8603"
+        }
+      ],
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/lyrics-controls",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/lyrics-controls/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/lyrics-controls/icon.png"
+    },
+    {
+      "id": "fm.nori.personal.music-assistant",
+      "name": "Music assistant",
+      "about": "Ask your own Octo-Fiesta server about a song, without leaving nori.",
+      "points": [
+        "lifecycle",
+        "slots"
+      ],
+      "imports": [
+        "http",
+        "log",
+        "notices",
+        "rows",
+        "session",
+        "types"
+      ],
+      "net": [
+        "*",
+        "lan"
+      ],
+      "category": "playback",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-13",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.1.0/music-assistant-0.1.0.noriplugin",
+          "sha256": "dc0a092b0f17691eb8449418caf4edc04678eab7478bdbecaa78db4dc27874b2",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "e44ad33eded822b643b24f063ee0a002468b70226f47b0e4d123bbf88eabccc3a1ad1c75354b901a1d168832ab4d8e9fb7f1ba671c190adf7ee0132e00a77d09"
+        }
+      ],
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/music-assistant",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/music-assistant/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/music-assistant/icon.png"
+    },
+    {
+      "id": "fm.nori.personal.playback-controls",
+      "name": "Playback controls",
+      "about": "Normal, Nightcore and your own speed and pitch, from the devices sheet.",
+      "points": [
+        "lifecycle",
+        "slots"
+      ],
+      "imports": [
+        "rows",
+        "session",
+        "settings",
+        "types"
+      ],
+      "net": [],
+      "category": "playback",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-13",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.1.0/playback-controls-0.1.0.noriplugin",
+          "sha256": "c990bc614c26afb7fa0edc1574ac82c653a8ff3c0748560c6b1330e5c8a04af5",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "b83be70f1f59bb97466b21dc4be7134d43023e51d7e84d84690241ad2075434a96544d4b3f2b58461eb7be01c3fc49e28ec6fbbe3d016fbff403719d7be74c0e"
+        }
+      ],
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/playback-controls",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/playback-controls/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/playback-controls/icon.png"
+    },
+    {
+      "id": "fm.nori.personal.presence-relay",
+      "name": "Presence relay",
+      "about": "Send what you play to your own Octo-Fiesta server, so another listener or display can follow.",
+      "points": [
+        "lifecycle",
+        "hooks"
+      ],
+      "imports": [
+        "http",
+        "log",
+        "notices",
+        "rows",
+        "session",
+        "settings",
+        "store",
+        "types"
+      ],
+      "net": [
+        "*",
+        "lan"
+      ],
+      "category": "other",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-13",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.1.0/presence-relay-0.1.0.noriplugin",
+          "sha256": "ac6c3625c984089c647c1037281282939e8d6749ac34d2eb29f1331b6615f1fe",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "5b53d0a999334be0cc43e4c23efb386f3e17c3a734675ae411127ffd2cbc67b0c9f93d0de7638f7d258507bf988d329f1a2e70914eb17a0f4a0c6861add7ff00"
+        }
+      ],
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/presence-relay",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/presence-relay/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/presence-relay/icon.png"
+    },
+    {
+      "id": "fm.nori.personal.resonance-companion",
+      "name": "Resonance companion",
+      "about": "Find similar songs, queue them, add a path, or build an Alchemy mix, on a Subsonic server.",
+      "points": [
+        "slots"
+      ],
+      "imports": [
+        "log",
+        "notices",
+        "rows",
+        "session",
+        "store",
+        "subsonic",
+        "types"
+      ],
+      "net": [],
+      "category": "playback",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-13",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.1.0/resonance-companion-0.1.0.noriplugin",
+          "sha256": "6408db88ceefc1e6a5b80d1d13c4ab572b62a6c79814f93f5c3bc38aa546229c",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "628eb131a9d2bb4dbd152b8f7305344e1c464b27da93c9000ea210a1fd04c56d9e9c1cb85700555f375bee5aa7f60bd94ecc8430103141133a75d14d221bc401"
+        }
+      ],
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/resonance-companion",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-companion/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-companion/icon.png"
+    },
+    {
+      "id": "fm.nori.personal.resonance-dj",
+      "name": "Resonance DJ",
+      "about": "Fill the queue and start the next set with similar songs from your Subsonic server.",
+      "points": [
+        "deciders"
+      ],
+      "imports": [
+        "rows",
+        "session",
+        "subsonic",
+        "types"
+      ],
+      "net": [],
+      "category": "playback",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-13",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.1.0/resonance-dj-0.1.0.noriplugin",
+          "sha256": "787b7a204a6037a20bee85246c23f19343280a68d55f611ca375a71e2488f614",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "d9cdd40c17d44c7a80b8259d284fced2836d9a59c1a520cdfad3beeb0eb6d1f885875e694584aac3b8be501e48ebde7db17935169bb9df70590d0d663525c801"
+        }
+      ],
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/resonance-dj",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-dj/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-dj/icon.png"
+    },
+    {
+      "id": "fm.nori.personal.resonance-studio",
+      "name": "Resonance studio",
+      "about": "Generate a song from a style and lyrics on your own Octo-Fiesta server.",
+      "points": [
+        "lifecycle"
+      ],
+      "imports": [
+        "http",
+        "log",
+        "notices",
+        "rows",
+        "session",
+        "store",
+        "types"
+      ],
+      "net": [
+        "*",
+        "lan"
+      ],
+      "category": "other",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-13",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.1.0/resonance-studio-0.1.0.noriplugin",
+          "sha256": "8b263a56f364d8ed2b51d265e97477b9715085a90cdb82a5cf6579ab7d0634ba",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "e63f6a18c94f029fcfb68cf2b469a42248d6f1a0ff2eb5da5d97130799d9b2a51fd8d9c41ca9d0d9ed206205de0162ffa6dbcfc5dc990e9197add7d7e72c320f"
+        }
+      ],
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/resonance-studio",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-studio/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-studio/icon.png"
+    }
+  ]
+}

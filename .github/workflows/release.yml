@@ -1,0 +1,53 @@
+# A plugin's release: push a tag <plugin>-<version> (soundcore-0.10.1) once its Cargo.toml says that version.
+# The plugin is built with the pinned toolchain (rust-toolchain.toml), packed, released under the tag with
+# its package as the asset, and added to index.json, the repo nori reads, in a commit to main.
+name: release
+
+on:
+  push:
+    tags: ["*-[0-9]*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Upstream-only: tags in the personal fork must never run the unsigned index writer.
+    if: github.repository == 'norifm/nori-plugins'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: The tag names a plugin at its version
+        id: tag
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          name="${tag%-*}"
+          version="${tag##*-}"
+          git checkout "$tag" -- "$name"
+          have=$(grep -m1 '^version' "$name/Cargo.toml" | cut -d'"' -f2)
+          [ "$have" = "$version" ] || { echo "$name/Cargo.toml says $have, the tag $version"; exit 1; }
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - run: rustup show
+      - run: cargo test -j4 -p ${{ steps.tag.outputs.name }}
+      - run: python3 tools/pack.py ${{ steps.tag.outputs.name }} --release
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/"$GITHUB_REF_NAME".noriplugin --title "$GITHUB_REF_NAME" --notes "${{ steps.tag.outputs.name }} $GITHUB_REF_NAME"
+      - name: List it in index.json
+        run: |
+          git config user.name "nori releases"
+          git config user.email "releases@nori.fm"
+          # Tags pushed together release side by side; a push that loses lists this one again on the newer main.
+          for try in $(seq 20); do
+            git commit -m "chore: $GITHUB_REF_NAME in the index" -- index.json
+            git push origin main && exit 0
+            git fetch origin main
+            git reset --hard origin/main
+            git checkout "$GITHUB_REF_NAME" -- ${{ steps.tag.outputs.name }}
+            python3 tools/pack.py ${{ steps.tag.outputs.name }} --release
+          done
+          exit 1

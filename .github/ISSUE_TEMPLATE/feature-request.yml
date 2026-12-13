@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest something for a plugin, or a new plugin
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - A new plugin
+        - DLNA
+        - AutoMix tuning
+        - Moving covers
+        - Sony
+        - SoundCloud
+        - Soundcore
+        - YouTube Music
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+      description: Describe the feature and how you would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why do you need it?
+      description: What you're trying to do, and what you do today instead.
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: Screenshots, devices or links to other apps that already do this.

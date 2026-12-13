@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A bug or idea for nori itself
+    url: https://github.com/norifm/nori/issues/new/choose
+    about: The app, its player, library and settings are in nori.

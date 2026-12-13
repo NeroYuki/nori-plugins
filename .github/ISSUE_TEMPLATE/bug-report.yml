@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a problem with one of nori's plugins
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - DLNA
+        - AutoMix tuning
+        - Moving covers
+        - Sony
+        - SoundCloud
+        - Soundcore
+        - YouTube Music
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version and nori version
+      description: The plugin's version is on its page in nori.
+      placeholder: DLNA 0.3.0 on nori 1.3.1
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Client and operating system
+      placeholder: Android 15
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, where the plugin talks to one
+      placeholder: Yamaha R-N602, WH-1000XM5
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened?
+      description: Include the steps, what you expected, and whether it happens every time.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Log excerpt
+      description: The plugin's lines from nori's log, after removing private details.
+      render: text

@@ -1,0 +1,7 @@
+name = "Resonance DJ"
+about = "Fill the queue and start the next set with similar songs from your Subsonic server."
+enabled = "Fill queues"
+enabled_hint = "Off leaves autofill and the end of the queue to nori"
+max_per_artist = "Most per artist"
+artist_hint = "1 to 20 songs by one artist in what it adds"
+note = "Uses your server's Resonance recommendations for autofill and when the queue ends. It asks for at most 15 songs, leaves out songs already at the end of the queue, and never adds provider tracks from outside Subsonic."

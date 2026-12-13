@@ -1,0 +1,20 @@
+/target
+/dist
+/.signing
+/tools/__pycache__/
+
+# Local environment files: never commit real values. The template stays tracked.
+.env
+.env.*
+*.env
+!.env.example
+
+# Inherited sources remain local; the published workspace contains the personal plugins.
+/dlna/
+/mix-tuning/
+/moving-covers/
+/ratings/
+/sony/
+/soundcloud/
+/soundcore/
+/youtube-music/

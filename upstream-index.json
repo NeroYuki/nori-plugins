@@ -1,0 +1,683 @@
+{
+  "plugins": [
+    {
+      "id": "community.dlna",
+      "versions": [
+        {
+          "version": "0.4.1",
+          "api": 7,
+          "released": "2026-12-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/dlna-0.4.1/dlna-0.4.1.noriplugin",
+          "sha256": "a3a15d7d430ff040d3c50d90a7acbc066c95068cfd92af4a2b09c2182e096927"
+        },
+        {
+          "version": "0.4.0",
+          "api": 7,
+          "released": "2026-12-09",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/dlna-0.4.0/dlna-0.4.0.noriplugin",
+          "sha256": "d078e8489a91b0218a021dbba51608bcca4cee90b66ec4f91512b1ca6c6c19c0"
+        },
+        {
+          "version": "0.3.0",
+          "api": 7,
+          "released": "2026-12-07",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/dlna-0.3.0/dlna-0.3.0.noriplugin",
+          "sha256": "28e4f7c9ef564d37d10256596f045006030e8ee861a6ca122ee30397d597d756"
+        },
+        {
+          "version": "0.2.0",
+          "api": 7,
+          "released": "2026-12-07",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/dlna-0.2.0/dlna-0.2.0.noriplugin",
+          "sha256": "c240b0b289adcdb8f03e51133ac1140297dfa431d2945f44e97840476e5f7931"
+        },
+        {
+          "version": "0.1.4",
+          "api": 7,
+          "released": "2026-12-06",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/dlna-0.1.4/dlna-0.1.4.noriplugin",
+          "sha256": "35f51658a17513bdd2a48abcc97bee0d9f823654dc478146fcb71f98b9b706cf"
+        }
+      ],
+      "name": "DLNA",
+      "about": "Plays on UPnP/DLNA receivers and speakers on your network.",
+      "source": "https://github.com/norifm/nori-plugins/tree/dlna-0.4.1/dlna",
+      "points": [
+        "lifecycle",
+        "hooks"
+      ],
+      "imports": [
+        "audio-out",
+        "cast",
+        "http",
+        "log",
+        "media",
+        "notices",
+        "rows",
+        "session",
+        "sockets",
+        "subsonic",
+        "timers",
+        "types"
+      ],
+      "net": [
+        "lan"
+      ],
+      "category": "device",
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/dlna/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/dlna/icon.png"
+    },
+    {
+      "id": "fm.nori.mix-tuning",
+      "versions": [
+        {
+          "version": "0.2.1",
+          "api": 7,
+          "released": "2026-11-22",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/mix-tuning-0.2.1/mix-tuning-0.2.1.noriplugin",
+          "sha256": "24b31f877a9a2d4d08bab3b50255e9db319a1e39cbd80821dce0a2a0cc9a5f8c"
+        },
+        {
+          "version": "0.2.0",
+          "api": 7,
+          "released": "2026-11-18",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/mix-tuning-0.2.0/mix-tuning-0.2.0.noriplugin",
+          "sha256": "6e62253eaa028ddcb092b79b8ffd09eb8bb1b7459aa90b30522c008ab3984303"
+        },
+        {
+          "version": "0.1.0",
+          "api": 6,
+          "released": "2026-11-16",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/mix-tuning-0.1.0/mix-tuning-0.1.0.noriplugin",
+          "sha256": "91b5773db2350f1c5d0287ced189b0b5657d4f2a0f4222be414423f9f464a396"
+        }
+      ],
+      "name": "AutoMix tuning",
+      "about": "AutoMix's longest transition, tempo change and the parts of a mix, past what its style sets.",
+      "source": "https://github.com/norifm/nori-plugins/tree/mix-tuning-0.2.1/mix-tuning",
+      "points": [
+        "lifecycle"
+      ],
+      "imports": [
+        "rows",
+        "session",
+        "settings",
+        "types"
+      ],
+      "net": [],
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/mix-tuning/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/mix-tuning/icon.png",
+      "category": "playback"
+    },
+    {
+      "id": "fm.nori.moving-covers",
+      "versions": [
+        {
+          "version": "0.7.0",
+          "api": 7,
+          "released": "2026-11-18",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.7.0/moving-covers-0.7.0.noriplugin",
+          "sha256": "c8b147d1acfe7749b0b54513ce2b7df009127a0c0194c1a01fff8964c9da2e5f"
+        },
+        {
+          "version": "0.6.0",
+          "api": 6,
+          "released": "2026-11-15",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.6.0/moving-covers-0.6.0.noriplugin",
+          "sha256": "cb53e77078c63002193df61090222d757da4f8d279fd6a1c72515a9242643333"
+        },
+        {
+          "version": "0.5.0",
+          "api": 5,
+          "released": "2026-11-13",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.5.0/moving-covers-0.5.0.noriplugin",
+          "sha256": "380ba94cd3e54aa77a2f1a9cbf8bc59a24ac1ac94c13afcc80b5f6afb9d70945"
+        },
+        {
+          "version": "0.4.0",
+          "api": 4,
+          "released": "2026-11-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.4.0/moving-covers-0.4.0.noriplugin",
+          "sha256": "15a52eff81aa4e4f7877fcb1975d7e1cd14777b80992aa47aa618d75b3025047"
+        },
+        {
+          "version": "0.3.1",
+          "api": 3,
+          "released": "2026-11-09",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.3.1/moving-covers-0.3.1.noriplugin",
+          "sha256": "74f30cf52ce94a7c02af82ef549fe05a8919f2b7bf2a7d585f7597e0ff7cd653"
+        },
+        {
+          "version": "0.3.0",
+          "api": 3,
+          "released": "2026-11-08",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.3.0/moving-covers-0.3.0.noriplugin",
+          "sha256": "44bd1f27913631e8ac76431967cdd7e210088ba20b57b65162e2d5dff49335d6"
+        },
+        {
+          "version": "0.2.0",
+          "api": 2,
+          "released": "2026-10-30",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.2.0/moving-covers-0.2.0.noriplugin",
+          "sha256": "4bb630198b3fb710f6df462a53994ab76dbdf3fe936c3f75199cd935e5f63bed"
+        },
+        {
+          "version": "0.1.2",
+          "api": 1,
+          "released": "2026-10-28",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.1.2/moving-covers-0.1.2.noriplugin",
+          "sha256": "3661b81b39a20721fb609f2f2c870f0e54fff1638428cc7daf47e9b9732e33e1"
+        },
+        {
+          "version": "0.1.1",
+          "api": 1,
+          "released": "2026-10-28",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/moving-covers-0.1.1/moving-covers-0.1.1.noriplugin",
+          "sha256": "fe46768ceec54685848717eb562b53e2a7db88b2e7426a9753d2ae100ad11a80"
+        }
+      ],
+      "name": "Moving covers",
+      "about": "Albums that have a moving cover on Apple Music play it in the player.",
+      "source": "https://github.com/norifm/nori-plugins/tree/moving-covers-0.7.0/moving-covers",
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/moving-covers/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/moving-covers/icon.png",
+      "points": [
+        "slots"
+      ],
+      "imports": [
+        "http",
+        "log",
+        "session",
+        "store",
+        "types"
+      ],
+      "net": [
+        "itunes.apple.com",
+        "amp-api.music.apple.com",
+        "music.apple.com"
+      ]
+    },
+    {
+      "id": "fm.nori.ratings",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 7,
+          "released": "2026-12-08",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/ratings-0.1.0/ratings-0.1.0.noriplugin",
+          "sha256": "c89d399bad7270aa6aa0bdc48fbd4645b0284d00f5eafa5db1053016c21770c7"
+        }
+      ],
+      "name": "Ratings",
+      "about": "Rate songs and albums on a Subsonic server from their menu.",
+      "source": "https://github.com/norifm/nori-plugins/tree/ratings-0.1.0/ratings",
+      "points": [
+        "slots"
+      ],
+      "imports": [
+        "log",
+        "notices",
+        "session",
+        "subsonic",
+        "types"
+      ],
+      "net": [],
+      "category": "other",
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/ratings/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/ratings/icon.png"
+    },
+    {
+      "id": "fm.nori.sony",
+      "versions": [
+        {
+          "version": "0.2.1",
+          "api": 7,
+          "released": "2026-11-22",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/sony-0.2.1/sony-0.2.1.noriplugin",
+          "sha256": "7ec437f7dc55e3214119971cba455b1edd66dcc728b21e94eb9cbc4326159950"
+        },
+        {
+          "version": "0.2.0",
+          "api": 7,
+          "released": "2026-11-18",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/sony-0.2.0/sony-0.2.0.noriplugin",
+          "sha256": "fe5221ade0722823935b775781e742ef88b33ea164e09c675eeb31d813959382"
+        },
+        {
+          "version": "0.1.0",
+          "api": 6,
+          "released": "2026-11-17",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/sony-0.1.0/sony-0.1.0.noriplugin",
+          "sha256": "299323f6fbcb83c0b75d2db2e3756c029bde1fad113c1862d8ace27e1873c606"
+        }
+      ],
+      "name": "Sony",
+      "about": "Battery, noise control and settings for Sony headphones.",
+      "source": "https://github.com/norifm/nori-plugins/tree/sony-0.2.1/sony",
+      "points": [
+        "lifecycle",
+        "hooks",
+        "device-control"
+      ],
+      "imports": [
+        "bluetooth",
+        "log",
+        "rows",
+        "session",
+        "types"
+      ],
+      "net": [],
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/sony/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/sony/icon.png",
+      "category": "device"
+    },
+    {
+      "id": "fm.nori.soundcloud",
+      "versions": [
+        {
+          "version": "0.7.1",
+          "api": 7,
+          "released": "2026-11-22",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.7.1/soundcloud-0.7.1.noriplugin",
+          "sha256": "477e68c2ab016f2ffcb07493c0ad24ced562341a928da83b232d45b93445c31d"
+        },
+        {
+          "version": "0.7.0",
+          "api": 7,
+          "released": "2026-11-18",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.7.0/soundcloud-0.7.0.noriplugin",
+          "sha256": "bac4dc84df011faa1c7d218f9c127bc3e6d761d1874ad272e14269b130576054"
+        },
+        {
+          "version": "0.6.1",
+          "api": 6,
+          "released": "2026-11-15",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.6.1/soundcloud-0.6.1.noriplugin",
+          "sha256": "336ab6ca3fa81d589881292566d5d71eb37c26e8e5b7e6fff93c5ac33a136b1e"
+        },
+        {
+          "version": "0.6.0",
+          "api": 6,
+          "released": "2026-11-15",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.6.0/soundcloud-0.6.0.noriplugin",
+          "sha256": "485b802810183d051bee5513fd8958661427841a4b80213f15f3a6f07f1f8383"
+        },
+        {
+          "version": "0.5.0",
+          "api": 5,
+          "released": "2026-11-13",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.5.0/soundcloud-0.5.0.noriplugin",
+          "sha256": "6c08955a55889999ea970ef21413645be4f45cb96d6cac167b6b977200f1d20e"
+        },
+        {
+          "version": "0.4.0",
+          "api": 4,
+          "released": "2026-11-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.4.0/soundcloud-0.4.0.noriplugin",
+          "sha256": "1f12171299deeaa8fc2275db073c5576a3a7f558a0bcf1c176febda689a502dd"
+        },
+        {
+          "version": "0.3.0",
+          "api": 3,
+          "released": "2026-11-11",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.3.0/soundcloud-0.3.0.noriplugin",
+          "sha256": "05be797e87957d917a0c029ac400f7316d05565333c2aa98cf2c62286a760827"
+        },
+        {
+          "version": "0.2.1",
+          "api": 3,
+          "released": "2026-11-09",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.2.1/soundcloud-0.2.1.noriplugin",
+          "sha256": "c113435d743bcad101fb34c328e38a09c264e60c985717533023cbca07f80875"
+        },
+        {
+          "version": "0.2.0",
+          "api": 3,
+          "released": "2026-11-08",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.2.0/soundcloud-0.2.0.noriplugin",
+          "sha256": "02104886c1646a6356644083737dea16d7ae0ca677a608af1ee78890622b9532"
+        },
+        {
+          "version": "0.1.1",
+          "api": 2,
+          "released": "2026-11-08",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.1.1/soundcloud-0.1.1.noriplugin",
+          "sha256": "8ba8d69bbf34fd74c4c9441949d5135277d2e71598fbd1452564cfc29d781cf0"
+        },
+        {
+          "version": "0.1.0",
+          "api": 2,
+          "released": "2026-10-30",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcloud-0.1.0/soundcloud-0.1.0.noriplugin",
+          "sha256": "56c3dbe98fec79d05b8be7c110fb9770f3530169da405f4b86fe84a5c82d6eec"
+        }
+      ],
+      "name": "SoundCloud",
+      "about": "Search and play SoundCloud. Best effort: SoundCloud can stop it working at any time. Sign in to see your likes, your playlists and your stream.",
+      "source": "https://github.com/norifm/nori-plugins/tree/soundcloud-0.7.1/soundcloud",
+      "points": [
+        "provider"
+      ],
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/soundcloud/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/soundcloud/icon.png",
+      "imports": [
+        "http",
+        "log",
+        "session",
+        "store",
+        "types"
+      ],
+      "net": [
+        "soundcloud.com",
+        "api-v2.soundcloud.com",
+        "api-reg.soundcloud.com",
+        "*.sndcdn.com",
+        "*.soundcloud.cloud"
+      ],
+      "category": "service"
+    },
+    {
+      "id": "fm.nori.soundcore",
+      "versions": [
+        {
+          "version": "0.10.2",
+          "api": 7,
+          "released": "2026-11-22",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.10.2/soundcore-0.10.2.noriplugin",
+          "sha256": "cd729d2f132aad5583d6796b33de4f3e682059ed2c5cc08601c359a4703592ce"
+        },
+        {
+          "version": "0.10.1",
+          "api": 7,
+          "released": "2026-11-22",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.10.1/soundcore-0.10.1.noriplugin",
+          "sha256": "6330970da3e4a7c97ebe737ab059f4763ad4a7bf107266b4d050aa3cbf51a2ab"
+        },
+        {
+          "version": "0.10.0",
+          "api": 7,
+          "released": "2026-11-18",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.10.0/soundcore-0.10.0.noriplugin",
+          "sha256": "a21ed6f812e5eede1c7b908dc9e9c4dbb6bd8172017d3d1948bc457503f12cac"
+        },
+        {
+          "version": "0.9.0",
+          "api": 6,
+          "released": "2026-11-15",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.9.0/soundcore-0.9.0.noriplugin",
+          "sha256": "9ad830e6115274563bbbc7714766ec9ae036cba8425587c87fc2d1b51fae442d"
+        },
+        {
+          "version": "0.8.0",
+          "api": 5,
+          "released": "2026-11-13",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.8.0/soundcore-0.8.0.noriplugin",
+          "sha256": "7773750865d7627683963d3b72a83a20418357c35aa762e8328d1af87ebbce73"
+        },
+        {
+          "version": "0.7.0",
+          "api": 4,
+          "released": "2026-11-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.7.0/soundcore-0.7.0.noriplugin",
+          "sha256": "7907f3240ee2723ef7d87b810ce60df268e53fc1bd6c151d80cc1b2e7574caa5"
+        },
+        {
+          "version": "0.6.4",
+          "api": 3,
+          "released": "2026-11-09",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.6.4/soundcore-0.6.4.noriplugin",
+          "sha256": "efa15c3f17f846d77b27bae440a5ad35946523bcbbe26d7272bc1d3cf776b94c"
+        },
+        {
+          "version": "0.6.3",
+          "api": 3,
+          "released": "2026-11-09",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/soundcore-0.6.3/soundcore-0.6.3.noriplugin",
+          "sha256": "c3e6d409d48a25f1e794629796b74b0c086ba37492aacc161bcd74db09ed57fa"
+        }
+      ],
+      "name": "Soundcore",
+      "about": "Battery, noise control and settings for Soundcore headphones.",
+      "source": "https://github.com/norifm/nori-plugins/tree/soundcore-0.10.2/soundcore",
+      "points": [
+        "lifecycle",
+        "hooks",
+        "device-control"
+      ],
+      "imports": [
+        "bluetooth",
+        "log",
+        "rows",
+        "session",
+        "types"
+      ],
+      "net": [],
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/soundcore/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/soundcore/icon.png",
+      "category": "device"
+    },
+    {
+      "id": "fm.nori.youtube-music",
+      "versions": [
+        {
+          "version": "0.10.0",
+          "api": 9,
+          "released": "2026-12-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.10.0/youtube-music-0.10.0.noriplugin",
+          "sha256": "e9aacd6ccbf6b4fed8f8a3314087aa8c6c6c8ea4c4367ded835ff04ea36fe7d0"
+        },
+        {
+          "version": "0.9.0",
+          "api": 9,
+          "released": "2026-12-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.9.0/youtube-music-0.9.0.noriplugin",
+          "sha256": "fc28c28a27d859e08b8305ec160fd73befe329a24a7ef060cc2b42268f033e65"
+        },
+        {
+          "version": "0.8.10",
+          "api": 7,
+          "released": "2026-12-11",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.10/youtube-music-0.8.10.noriplugin",
+          "sha256": "5480598546be31ba1eca8dee90b31d9ee6f4bcd3053f52ea114dce7707b0f16b"
+        },
+        {
+          "version": "0.8.9",
+          "api": 7,
+          "released": "2026-12-11",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.9/youtube-music-0.8.9.noriplugin",
+          "sha256": "ed4d01b40b48231ba88f72edb80519077c6e0e88723e116f86e97c9b37c707fb"
+        },
+        {
+          "version": "0.8.8",
+          "api": 7,
+          "released": "2026-12-11",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.8/youtube-music-0.8.8.noriplugin",
+          "sha256": "1d8f098c925c5fad02e48241918e298230585a6107d438e59a24c832adbdba58"
+        },
+        {
+          "version": "0.8.7",
+          "api": 7,
+          "released": "2026-12-09",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.7/youtube-music-0.8.7.noriplugin",
+          "sha256": "5bf18dd52308aa2e868fe979ced359f4ab33f8cd810f65dbf90116cda592cdd9"
+        },
+        {
+          "version": "0.8.6",
+          "api": 7,
+          "released": "2026-12-05",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.6/youtube-music-0.8.6.noriplugin",
+          "sha256": "03be5987b8e50ba6759cc904359d5b14c820964c261a343d0202e7c44aa93284"
+        },
+        {
+          "version": "0.8.5",
+          "api": 7,
+          "released": "2026-12-05",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.5/youtube-music-0.8.5.noriplugin",
+          "sha256": "6df4fa67531e580e80e2ae6151f40f5c9733fefca8595785aea23c6adcd2e071"
+        },
+        {
+          "version": "0.8.4",
+          "api": 7,
+          "released": "2026-11-26",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.4/youtube-music-0.8.4.noriplugin",
+          "sha256": "ac348b148cdef57d72e01136dc199f33f2b8587006aab858ffbaac57368fed88"
+        },
+        {
+          "version": "0.8.3",
+          "api": 7,
+          "released": "2026-11-26",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.3/youtube-music-0.8.3.noriplugin",
+          "sha256": "1e65d720076b8bf9653b24a25fa5c001acce5dc943ea79f2e33d1a5f44e4209d"
+        },
+        {
+          "version": "0.8.2",
+          "api": 7,
+          "released": "2026-11-24",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.2/youtube-music-0.8.2.noriplugin",
+          "sha256": "021dc6fa3274cd13e3f969dffdee838d1d778eb9e894d3a3c785b9f94b7e0ba6"
+        },
+        {
+          "version": "0.8.1",
+          "api": 7,
+          "released": "2026-11-22",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.1/youtube-music-0.8.1.noriplugin",
+          "sha256": "bc7ea4ab341c9c30f111f8a3f109426067dd4fddf786f5f748412e40a455f103"
+        },
+        {
+          "version": "0.8.0",
+          "api": 7,
+          "released": "2026-11-18",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.8.0/youtube-music-0.8.0.noriplugin",
+          "sha256": "e12941ad07a6d0161a79e1ba163931e50918db7b802d361f7c0d4ff55d57b595"
+        },
+        {
+          "version": "0.7.3",
+          "api": 6,
+          "released": "2026-11-16",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.7.3/youtube-music-0.7.3.noriplugin",
+          "sha256": "5c030850ccb53101d33c33cfd0515952f35464734e93053e5c7c3558fe93f9cc"
+        },
+        {
+          "version": "0.7.2",
+          "api": 6,
+          "released": "2026-11-15",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.7.2/youtube-music-0.7.2.noriplugin",
+          "sha256": "24ef1c50296dda54094edaa57a8a404352f609b8d4128bd52884b317b9a7efff"
+        },
+        {
+          "version": "0.7.1",
+          "api": 6,
+          "released": "2026-11-15",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.7.1/youtube-music-0.7.1.noriplugin",
+          "sha256": "28142971c22864d6d9cfa259a9050e5e3073bf7521193b3e412af9768c395252"
+        },
+        {
+          "version": "0.7.0",
+          "api": 6,
+          "released": "2026-11-15",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.7.0/youtube-music-0.7.0.noriplugin",
+          "sha256": "def3192bcf67efb284b74c5c7f38c821748df4ab921b69127ae0704f948ad16b"
+        },
+        {
+          "version": "0.6.1",
+          "api": 5,
+          "released": "2026-11-13",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.6.1/youtube-music-0.6.1.noriplugin",
+          "sha256": "b0a570893e940840aa77c670f606b0443091f904c88ff09b889581c8da71dff0"
+        },
+        {
+          "version": "0.6.0",
+          "api": 5,
+          "released": "2026-11-13",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.6.0/youtube-music-0.6.0.noriplugin",
+          "sha256": "e288698ce55f5ad00ba4f9a4ef4b51a3d569a73e27988700dddf9b7ad87fa4d7"
+        },
+        {
+          "version": "0.5.0",
+          "api": 4,
+          "released": "2026-11-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.5.0/youtube-music-0.5.0.noriplugin",
+          "sha256": "f0d3755c09fdc632ca02bab1b1a7067f3737c183ce3d49c695e640d9b382c452"
+        },
+        {
+          "version": "0.4.0",
+          "api": 4,
+          "released": "2026-11-12",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.4.0/youtube-music-0.4.0.noriplugin",
+          "sha256": "5a0be903a1d58ac893590d6b3b8f4e8288acdca5cbea2ab53775eb61650e9a03"
+        },
+        {
+          "version": "0.3.1",
+          "api": 3,
+          "released": "2026-11-09",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.3.1/youtube-music-0.3.1.noriplugin",
+          "sha256": "72f3aa1702af5182e65116db1b67824250bd70e76a0a83e44155c5d4b2b7108a"
+        },
+        {
+          "version": "0.3.0",
+          "api": 3,
+          "released": "2026-11-08",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.3.0/youtube-music-0.3.0.noriplugin",
+          "sha256": "3c2dc6a8f99dfe02b9527aa72e3e5191d2d9948f57d468c5c4a12be9efc7c2ac"
+        },
+        {
+          "version": "0.2.1",
+          "api": 2,
+          "released": "2026-11-07",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.2.1/youtube-music-0.2.1.noriplugin",
+          "sha256": "ee1f2fe9b94a3ace034b1108ca6196f1333886faeee7ad335d6b4613e5474d77"
+        },
+        {
+          "version": "0.2.0",
+          "api": 2,
+          "released": "2026-10-30",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.2.0/youtube-music-0.2.0.noriplugin",
+          "sha256": "54eb164851d987fc55a49089a587e351bcf84d842222da10ecee4eafd8a91efd"
+        },
+        {
+          "version": "0.1.2",
+          "api": 1,
+          "released": "2026-10-28",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.1.2/youtube-music-0.1.2.noriplugin",
+          "sha256": "50f99bcf857ae49385dc8346e0619e6679dc16c59745dcef4651d11d82c2f182"
+        },
+        {
+          "version": "0.1.1",
+          "api": 1,
+          "released": "2026-10-28",
+          "url": "https://github.com/norifm/nori-plugins/releases/download/youtube-music-0.1.1/youtube-music-0.1.1.noriplugin",
+          "sha256": "2ecd08a81817fedb57b4542b744c426e1001817f9ed4a32f5da50061e9ffde09"
+        }
+      ],
+      "name": "YouTube Music",
+      "about": "Search and play YouTube Music. Best effort: YouTube can stop it working at any time. Sign in with Google to see your own Home, your library and your likes.",
+      "source": "https://github.com/norifm/nori-plugins/tree/youtube-music-0.10.0/youtube-music",
+      "readme": "https://raw.githubusercontent.com/norifm/nori-plugins/main/youtube-music/README.md",
+      "icon": "https://raw.githubusercontent.com/norifm/nori-plugins/main/youtube-music/icon.png",
+      "points": [
+        "provider"
+      ],
+      "imports": [
+        "cache",
+        "http",
+        "log",
+        "parts",
+        "rows",
+        "session",
+        "store",
+        "types"
+      ],
+      "net": [
+        "music.youtube.com",
+        "www.youtube.com",
+        "accounts.youtube.com",
+        "s.youtube.com",
+        "*.googlevideo.com",
+        "i.ytimg.com",
+        "yt3.googleusercontent.com",
+        "lh3.googleusercontent.com"
+      ],
+      "category": "service"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public Ed25519 verification key in signed plugin indexes"
+regexTarget = "secret"
+regexes = ['''^3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139$''']
