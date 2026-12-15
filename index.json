@@ -128,6 +128,15 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.1.1",
+          "api": 7,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/presence-relay-v0.1.1/presence-relay-0.1.1.noriplugin",
+          "sha256": "f95762861d5e5d3239d54ed585a000ac7b6020421c74826b646d4a831156ffde",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "8f048de5d9b411c8c834e60ee6b934653c510d3cdd768b033a8ff260d4d52ffd4ccb39112e7fa1165b153367476eafbd7fc2ab5de181617117ceb7d90a60ee00"
+        },
+        {
           "version": "0.1.0",
           "api": 7,
           "released": "2026-12-13",
@@ -137,9 +146,9 @@
           "signature": "5b53d0a999334be0cc43e4c23efb386f3e17c3a734675ae411127ffd2cbc67b0c9f93d0de7638f7d258507bf988d329f1a2e70914eb17a0f4a0c6861add7ff00"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/presence-relay",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/presence-relay/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/presence-relay/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/presence-relay-v0.1.1/presence-relay",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/presence-relay-v0.1.1/presence-relay/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/presence-relay-v0.1.1/presence-relay/icon.png"
     },
     {
       "id": "fm.nori.personal.resonance-companion",

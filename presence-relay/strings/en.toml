@@ -1,6 +1,6 @@
 name = "Presence relay"
 about = "Send what you play to your own Octo-Fiesta server, so another listener or display can follow."
-note = "Off until you turn it on. The token is stored as a secret row and sent only to the address above."
+note = "Off by default. Only your server gets the secret token. While playing, the relay sends a cover ID when available. Linked servers can share the current cover with Discord."
 enabled = "Relay presence"
 enabled_hint = "Off by default; turning it off clears this device on the server"
 server = "Server"

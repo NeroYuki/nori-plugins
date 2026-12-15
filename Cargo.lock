@@ -223,7 +223,7 @@ dependencies = [
 
 [[package]]
 name = "presence-relay"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",

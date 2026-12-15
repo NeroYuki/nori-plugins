@@ -2,7 +2,7 @@
 //! listener or a display can follow along. It is off until the user turns it on and enters the server's
 //! address, a scoped token and a device name of their own. Only that address is called, with the token
 //! as a bearer credential. The token lives in a Secret row and is never logged; response bodies are not
-//! logged at all.
+//! logged at all. Playing snapshots may add a bounded cover identifier, never a URL, path or image.
 
 use nori_plugin_sdk::hooks::Event;
 use nori_plugin_sdk::http::{self, Method, Request as HttpRequest};
@@ -26,9 +26,14 @@ const MAX_TEXT: usize = 300;
 const MAX_MS: u64 = 86_400_000;
 const SPEED_MIN: f64 = 0.25;
 const SPEED_MAX: f64 = 4.0;
+const MAX_COVER_ID: usize = 200;
 
 /// The profile-less prefix of a session id.
 const LOCAL_SESSION: &str = "local";
+
+/// A YouTube Music song id is `yt-` followed by an eleven-character video id.
+const YOUTUBE_PREFIX: &str = "yt-";
+const YOUTUBE_VIDEO_ID_LEN: usize = 11;
 
 /// What the request carries, in the order the Octo-Fiesta endpoint expects.
 #[derive(Clone, Debug, PartialEq)]
@@ -43,6 +48,7 @@ struct Snapshot {
     duration_ms: u64,
     position_ms: u64,
     speed: f64,
+    cover_id: Option<String>,
 }
 
 /// The configured rows, read only when a request is made.
@@ -237,6 +243,26 @@ fn session_id(profile: Option<&str>, counter: u64) -> String {
     format!("{}{suffix}", bounded_text(prefix, keep))
 }
 
+fn youtube_song_id(id: &str) -> bool {
+    let Some(raw) = id.strip_prefix(YOUTUBE_PREFIX) else { return false };
+    raw.len() == YOUTUBE_VIDEO_ID_LEN && raw.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
+
+fn valid_cover_id(id: &str) -> bool {
+    id.len() <= MAX_COVER_ID
+        && id.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
+        && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_'))
+}
+
+/// YouTube supplies a public video ID. Subsonic accepts a bare cover ID or the song ID.
+fn song_cover_id(song: &Song) -> Option<String> {
+    if youtube_song_id(&song.id) {
+        return Some(song.id.clone());
+    }
+    let candidate = song.cover.as_deref().unwrap_or(&song.id);
+    valid_cover_id(candidate).then(|| candidate.to_string())
+}
+
 fn target(config: &Config, require_enabled: bool) -> Result<Target, Failed> {
     if require_enabled && !config.enabled {
         return Err(Failed::Off);
@@ -273,6 +299,7 @@ fn snapshot(target: &Target, now: &Now, session_id: String, sequence: u64) -> Sn
         duration_ms,
         position_ms: bounded_ms(now.position_ms),
         speed: reported_speed(now.speed),
+        cover_id: if now.playing { now.song.as_ref().and_then(song_cover_id) } else { None },
     }
 }
 
@@ -289,11 +316,12 @@ fn clear_snapshot(target: &Target, now: &Now, session_id: String, sequence: u64)
         duration_ms: 0,
         position_ms: 0,
         speed: reported_speed(now.speed),
+        cover_id: None,
     }
 }
 
 fn body(snapshot: &Snapshot) -> String {
-    serde_json::json!({
+    let mut value = serde_json::json!({
         "deviceId": &snapshot.device_id,
         "sessionId": &snapshot.session_id,
         "sequence": snapshot.sequence,
@@ -304,8 +332,11 @@ fn body(snapshot: &Snapshot) -> String {
         "durationMs": snapshot.duration_ms,
         "positionMs": snapshot.position_ms,
         "speed": snapshot.speed,
-    })
-    .to_string()
+    });
+    if let Some(cover_id) = &snapshot.cover_id {
+        value["coverId"] = serde_json::Value::String(cover_id.clone());
+    }
+    value.to_string()
 }
 
 fn headers(secret: &str) -> Vec<Header> {
@@ -557,6 +588,14 @@ mod tests {
         }
     }
 
+    fn song_with(id: &str, cover: Option<&str>) -> Song {
+        Song { id: id.into(), cover: cover.map(str::to_string), ..song() }
+    }
+
+    fn playing(song: Song) -> Now {
+        Now { playing: true, song: Some(song), position_ms: 12_345, speed: 1.25 }
+    }
+
     fn config(enabled: bool) -> Config {
         Config { enabled, url: "https://fiesta.example".into(), secret: "scoped-token".into(), device_id: "desk".into() }
     }
@@ -700,6 +739,113 @@ mod tests {
         assert_eq!(value["speed"], 1.25);
         assert!(value.get("secret").is_none());
         assert!(!body(&presence).contains("token"));
+    }
+
+    #[test]
+    fn playing_snapshots_send_safe_cover_ids() {
+        let target = target(&config(true), true).unwrap();
+
+        let navidrome = snapshot(&target, &playing(song_with("song-1", Some("al-123"))), "s".into(), 1);
+        assert_eq!(navidrome.cover_id.as_deref(), Some("al-123"));
+        let value: serde_json::Value = serde_json::from_str(&body(&navidrome)).unwrap();
+        assert_eq!(value["coverId"], "al-123");
+
+        let dotted = snapshot(&target, &playing(song_with("song-1", Some("cover.v1-2_3"))), "s".into(), 1);
+        assert_eq!(dotted.cover_id.as_deref(), Some("cover.v1-2_3"));
+
+        let longest = "a".repeat(MAX_COVER_ID);
+        let longest_song = song_with("song-1", Some(&longest));
+        let bounded = snapshot(&target, &playing(longest_song), "s".into(), 1);
+        assert_eq!(bounded.cover_id.as_deref(), Some(longest.as_str()));
+
+        let youtube = snapshot(&target, &playing(song_with("yt-dQw4w9WgXcQ", Some("https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"))), "s".into(), 1);
+        assert_eq!(youtube.cover_id.as_deref(), Some("yt-dQw4w9WgXcQ"));
+        let value: serde_json::Value = serde_json::from_str(&body(&youtube)).unwrap();
+        assert_eq!(value["coverId"], "yt-dQw4w9WgXcQ");
+
+        let youtube_without_cover = snapshot(&target, &playing(song_with("yt-MPREb_x1234", None)), "s".into(), 1);
+        assert_eq!(youtube_without_cover.cover_id.as_deref(), Some("yt-MPREb_x1234"));
+    }
+
+    #[test]
+    fn unsafe_cover_values_are_never_sent() {
+        let target = target(&config(true), true).unwrap();
+        let too_long = "a".repeat(MAX_COVER_ID + 1);
+        let covers = [
+            "https://music.example/rest/getCoverArt?id=al-1&size=320&token=secret",
+            "http://10.0.0.2:4533/rest/getCoverArt?id=al-1",
+            "/var/music/cover.jpg",
+            "C:\\music\\cover.jpg",
+            "al-1?size=320&token=secret",
+            "al-1#fragment",
+            "al 1",
+            "al/1",
+            "al%201",
+            "álbum",
+            "_al",
+            "-al",
+            ".al",
+            "",
+            "al:1",
+            "al\n1",
+            too_long.as_str(),
+        ];
+        for cover in covers {
+            let presence = snapshot(&target, &playing(song_with("song-1", Some(cover))), "s".into(), 1);
+            assert_eq!(presence.cover_id, None, "cover {cover:?} was accepted");
+            let raw = body(&presence);
+            let value: serde_json::Value = serde_json::from_str(&raw).unwrap();
+            assert!(value.get("coverId").is_none(), "cover {cover:?} was sent");
+            assert!(!raw.contains("secret"), "secret leaked from {cover:?}");
+        }
+    }
+
+    #[test]
+    fn only_a_missing_cover_falls_back_to_the_song_id() {
+        assert_eq!(song_cover_id(&song_with("song_123", None)).as_deref(), Some("song_123"));
+        assert_eq!(song_cover_id(&song_with("song_123", Some("al-9"))).as_deref(), Some("al-9"));
+        assert_eq!(song_cover_id(&song_with("song_123", Some("https://music.example/cover.jpg"))), None);
+        assert_eq!(song_cover_id(&song_with("local:/music/file.flac", None)), None);
+        assert_eq!(song_cover_id(&song_with("_song", None)), None);
+        assert_eq!(song_cover_id(&song_with(&"s".repeat(MAX_COVER_ID + 1), None)), None);
+    }
+
+    #[test]
+    fn youtube_ids_must_be_exactly_yt_and_eleven_video_characters() {
+        let cover = Some("https://i.ytimg.com/vi/x/hqdefault.jpg");
+        for id in ["yt-dQw4w9WgXc", "yt-dQw4w9WgXcQQ", "yt-dQw4w9WgXc!", "yt-", "ytdQw4w9WgXcQ", "YT-dQw4w9WgXcQ"] {
+            assert_eq!(song_cover_id(&song_with(id, cover)), None, "{id}");
+        }
+        assert_eq!(song_cover_id(&song_with("yt-dQw4w9WgXcQ", cover)).as_deref(), Some("yt-dQw4w9WgXcQ"));
+        assert_eq!(song_cover_id(&song_with("yt-MPREb_x1234", cover)).as_deref(), Some("yt-MPREb_x1234"));
+    }
+
+    #[test]
+    fn pauses_and_clears_omit_the_cover_id() {
+        let target = target(&config(true), true).unwrap();
+        let with_cover = song_with("s1", Some("al-1"));
+        let paused_now = Now { playing: false, song: Some(with_cover.clone()), position_ms: 12_345, speed: 1.25 };
+        let paused: serde_json::Value = serde_json::from_str(&body(&snapshot(&target, &paused_now, "s".into(), 1))).unwrap();
+        assert_eq!(paused["playing"], false);
+        assert_eq!(paused["positionMs"], 12_345);
+        assert_eq!(paused["speed"], 1.25);
+        assert!(paused.get("coverId").is_none());
+
+        let cleared: serde_json::Value = serde_json::from_str(&body(&clear_snapshot(&target, &now(false), "s".into(), 1))).unwrap();
+        assert!(cleared.get("coverId").is_none());
+
+        let mut plugin = PresenceRelay::with_host(
+            FakeHost::default().with_now(playing(with_cover.clone())).with_now(playing(with_cover)).with_now(paused_now.clone()).with_now(paused_now).with_now(now(true)),
+        );
+        plugin.on(Event::PlaybackStarted);
+        assert_eq!(plugin.host.body(0)["coverId"], "al-1");
+        plugin.on(Event::PlaybackPaused);
+        assert_eq!(plugin.host.body(1)["playing"], false);
+        assert!(plugin.host.body(1).get("coverId").is_none());
+        *plugin.host.config.borrow_mut() = config(false);
+        plugin.changed(ENABLED.into(), Value::Switch(false));
+        assert_eq!(plugin.host.body(2)["playing"], false);
+        assert!(plugin.host.body(2).get("coverId").is_none());
     }
 
     #[test]

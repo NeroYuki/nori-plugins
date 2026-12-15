@@ -16,6 +16,11 @@ sequence number, the playback state, the song's title, artist, album and length,
 current speed. The plugin works the same on a provider profile as on a Subsonic one; it does not use the
 Subsonic API.
 
+While playing, the relay can include a bare Subsonic cover or song ID, or a YouTube Music video ID.
+It skips cover URLs, paths and image bytes. Linked Octo-Fiesta servers can share the current cover
+with Discord through an expiring link or a public YouTube thumbnail. Anyone with the link can view
+that image while the link is valid. Discord may cache it.
+
 Values are kept inside what the server accepts: device and session ids are at most 128 characters,
 song text at most 300, times at most 24 hours, and speed between 0.25× and 4×. The sequence is
 monotonic. A new session id starts when playback starts again after a pause.
