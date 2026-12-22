@@ -259,7 +259,7 @@ dependencies = [
 
 [[package]]
 name = "resonance-companion"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",

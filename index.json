@@ -189,7 +189,7 @@
     {
       "id": "fm.nori.personal.resonance-companion",
       "name": "Resonance companion",
-      "about": "Find similar songs, queue them, add a path, or build an Alchemy mix, on a Subsonic server.",
+      "about": "Find similar songs, queue them, or add a path, on a Subsonic server.",
       "points": [
         "slots"
       ],
@@ -198,13 +198,21 @@
         "notices",
         "rows",
         "session",
-        "store",
         "subsonic",
         "types"
       ],
       "net": [],
       "category": "playback",
       "versions": [
+        {
+          "version": "0.2.1",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/resonance-companion-v0.2.1/resonance-companion-0.2.1.noriplugin",
+          "sha256": "456ff59c5bb95eb47f5c07828bee50a3ab19e3c1ed266fde28b70bdd3945ddba",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "2e596d13e64c8f3cfea64f7e4bb0b7ffeec2f8be9821d2477efbaddac81913f60029d2e32b941e0622f006c4ee009e013a3b3c72ea0481566ff5937cce476f0f"
+        },
         {
           "version": "0.2.0",
           "api": 10,
@@ -224,9 +232,9 @@
           "signature": "628eb131a9d2bb4dbd152b8f7305344e1c464b27da93c9000ea210a1fd04c56d9e9c1cb85700555f375bee5aa7f60bd94ecc8430103141133a75d14d221bc401"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/resonance-companion",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-companion/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-companion/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/resonance-companion-v0.2.1/resonance-companion",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/resonance-companion-v0.2.1/resonance-companion/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/resonance-companion-v0.2.1/resonance-companion/icon.png"
     },
     {
       "id": "fm.nori.personal.resonance-dj",

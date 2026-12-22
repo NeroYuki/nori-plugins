@@ -3,7 +3,7 @@
 //! server's credentials. Recommendations that belong to a provider outside Subsonic are never queued.
 
 use nori_plugin_sdk::types::{Item, Song, Value};
-use nori_plugin_sdk::{log, notices, rows, session, store, subsonic, Category, Glyph, ItemKind, Manifest, MenuAction, Permission, Row, RowKind, Slots};
+use nori_plugin_sdk::{log, notices, rows, session, subsonic, Category, Glyph, ItemKind, Manifest, MenuAction, Permission, Row, RowKind, Slots};
 
 /// The defaults and bounds of the rows the user sets.
 const DEFAULT_COUNT: u32 = 20;
@@ -16,13 +16,6 @@ const DEFAULT_ARCHIVE_COUNT: u32 = 0;
 const DEFAULT_PATH_COUNT: u32 = 12;
 const PATH_MIN: u32 = 2;
 const PATH_MAX: u32 = 20;
-
-/// The alchemy seed lists, kept against the open profile and never across a profile change.
-const ALCHEMY_PROFILE: &str = "alchemy_profile";
-const ALCHEMY_SEEDS: &str = "alchemy_seeds";
-const ALCHEMY_SUBTRACTS: &str = "alchemy_subtracts";
-const MAX_SEEDS: usize = 5;
-const MIN_SEEDS: usize = 2;
 
 /// The rows' ids.
 const SETTINGS: &str = "settings";
@@ -79,16 +72,12 @@ fn config() -> Config {
 trait Host {
     fn similar(&self, id: &str, count: u32, max_per_artist: u32, archive_count: u32) -> Result<Vec<u8>, String>;
     fn path(&self, start: &str, end: &str, count: u32, max_per_artist: u32) -> Result<Vec<u8>, String>;
-    fn alchemy(&self, seeds: &[String], subtracts: &[String], count: u32, max_per_artist: u32) -> Result<Vec<u8>, String>;
     fn add_next(&self, ids: &[String]) -> Result<(), String>;
     fn now(&self) -> Now;
     fn queue(&self, start: u32, count: u32) -> Vec<Queued>;
     fn queue_length(&self) -> u32;
     fn profile(&self) -> Option<String>;
     fn settings(&self) -> Config;
-    fn store_get(&self, key: &str) -> Option<Vec<u8>>;
-    fn store_set(&self, key: &str, value: &[u8]) -> Result<(), String>;
-    fn store_remove(&self, key: &str);
     fn notice(&self, tone: notices::Tone, words: &str, args: &[String]);
     fn log(&self, line: &str);
 }
@@ -130,16 +119,6 @@ impl Host for Nori {
         subsonic::call("resonancePath", &params).map_err(|e| e.detail)
     }
 
-    fn alchemy(&self, seeds: &[String], subtracts: &[String], count: u32, max_per_artist: u32) -> Result<Vec<u8>, String> {
-        let params = vec![
-            ("seedIds".to_string(), seeds.join(",")),
-            ("subtractIds".to_string(), subtracts.join(",")),
-            ("count".to_string(), count.to_string()),
-            ("maxPerArtist".to_string(), max_per_artist.to_string()),
-        ];
-        subsonic::call("resonanceAlchemy", &params).map_err(|e| e.detail)
-    }
-
     fn add_next(&self, ids: &[String]) -> Result<(), String> {
         session::add(ids, true).map_err(|e| e.detail)
     }
@@ -163,18 +142,6 @@ impl Host for Nori {
 
     fn settings(&self) -> Config {
         config()
-    }
-
-    fn store_get(&self, key: &str) -> Option<Vec<u8>> {
-        store::get(key)
-    }
-
-    fn store_set(&self, key: &str, value: &[u8]) -> Result<(), String> {
-        store::set(key, value).map_err(|e| e.detail)
-    }
-
-    fn store_remove(&self, key: &str) {
-        store::remove(key);
     }
 
     fn notice(&self, tone: notices::Tone, words: &str, args: &[String]) {
@@ -237,7 +204,7 @@ fn local_id(id: &str) -> bool {
     !id.trim().is_empty() && !lower.starts_with("ext-") && !lower.starts_with("inst:") && !lower.starts_with("resonance-inst:")
 }
 
-/// The ids that may go in the queue, in order: local, not already there, not the seed, once each.
+/// The ids that may go in the queue, in order: local, not already there, not the current song, once each.
 fn enqueueable(ids: &[String], skip: &[String], external: &[String]) -> Vec<String> {
     let mut kept: Vec<String> = Vec::new();
     for id in ids {
@@ -309,156 +276,6 @@ fn song_of(item: &Item) -> Option<&Song> {
     match item {
         Item::Song(song) => Some(song),
         _ => None,
-    }
-}
-
-/// The alchemy seed lists as they are stored for one profile.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-struct Alchemy {
-    seeds: Vec<String>,
-    subtracts: Vec<String>,
-}
-
-/// Ids from the store, dropping anything that is not a local Subsonic song id.
-fn read_ids(host: &dyn Host, key: &str) -> Vec<String> {
-    let Some(bytes) = host.store_get(key) else { return Vec::new() };
-    let Ok(ids) = serde_json::from_slice::<Vec<String>>(&bytes) else { return Vec::new() };
-    let mut kept: Vec<String> = Vec::new();
-    for id in ids {
-        if !local_id(&id) || kept.iter().any(|s| s == &id) || kept.len() == MAX_SEEDS {
-            continue;
-        }
-        kept.push(id);
-    }
-    kept
-}
-
-fn write_ids(host: &dyn Host, key: &str, ids: &[String]) -> Result<(), String> {
-    let bytes = serde_json::to_vec(ids).map_err(|e| e.to_string())?;
-    host.store_set(key, &bytes)
-}
-
-fn profile_of(host: &dyn Host) -> Option<String> {
-    host.profile().filter(|profile| !profile.trim().is_empty())
-}
-
-/// The seeds for `profile`. A different profile clears the previous profile's lists, so a seed from
-/// one server or account can never be used on another.
-fn load_alchemy(host: &dyn Host, profile: &str) -> Alchemy {
-    let stored = host.store_get(ALCHEMY_PROFILE).and_then(|bytes| String::from_utf8(bytes).ok());
-    if stored.as_deref() != Some(profile) {
-        host.store_remove(ALCHEMY_SEEDS);
-        host.store_remove(ALCHEMY_SUBTRACTS);
-        let _ = host.store_set(ALCHEMY_PROFILE, profile.as_bytes());
-        return Alchemy::default();
-    }
-    Alchemy { seeds: read_ids(host, ALCHEMY_SEEDS), subtracts: read_ids(host, ALCHEMY_SUBTRACTS) }
-}
-
-fn save_alchemy(host: &dyn Host, profile: &str, state: &Alchemy) {
-    let _ = host.store_set(ALCHEMY_PROFILE, profile.as_bytes());
-    if let Err(e) = write_ids(host, ALCHEMY_SEEDS, &state.seeds) {
-        host.log(&format!("saving alchemy seeds failed: {e}"));
-    }
-    if let Err(e) = write_ids(host, ALCHEMY_SUBTRACTS, &state.subtracts) {
-        host.log(&format!("saving alchemy subtracts failed: {e}"));
-    }
-}
-
-/// A song that may seed an alchemy mix: on the open Subsonic server, not a provider track.
-fn seed_song(host: &dyn Host, song: &Song) -> Option<(String, Alchemy)> {
-    if !playable(song) {
-        host.notice(notices::Tone::Problem, "only_local", &[]);
-        return None;
-    }
-    let Some(profile) = profile_of(host) else {
-        host.notice(notices::Tone::Problem, "no_profile", &[]);
-        return None;
-    };
-    Some((profile.clone(), load_alchemy(host, &profile)))
-}
-
-fn add_seed(host: &dyn Host, song: &Song) {
-    let Some((profile, mut state)) = seed_song(host, song) else { return };
-    if state.subtracts.iter().any(|id| id == &song.id) {
-        host.notice(notices::Tone::Problem, "seed_intersects", &[]);
-        return;
-    }
-    if state.seeds.iter().any(|id| id == &song.id) {
-        host.notice(notices::Tone::Problem, "seed_duplicate", &[]);
-        return;
-    }
-    if state.seeds.len() >= MAX_SEEDS {
-        host.notice(notices::Tone::Problem, "seeds_full", &[MAX_SEEDS.to_string()]);
-        return;
-    }
-    state.seeds.push(song.id.clone());
-    save_alchemy(host, &profile, &state);
-    host.notice(notices::Tone::Info, "seed_added", &[state.seeds.len().to_string()]);
-}
-
-fn subtract_seed(host: &dyn Host, song: &Song) {
-    let Some((profile, mut state)) = seed_song(host, song) else { return };
-    if state.seeds.iter().any(|id| id == &song.id) {
-        host.notice(notices::Tone::Problem, "seed_intersects", &[]);
-        return;
-    }
-    if state.subtracts.iter().any(|id| id == &song.id) {
-        host.notice(notices::Tone::Problem, "subtract_duplicate", &[]);
-        return;
-    }
-    if state.subtracts.len() >= MAX_SEEDS {
-        host.notice(notices::Tone::Problem, "subtracts_full", &[MAX_SEEDS.to_string()]);
-        return;
-    }
-    state.subtracts.push(song.id.clone());
-    save_alchemy(host, &profile, &state);
-    host.notice(notices::Tone::Info, "subtract_added", &[state.subtracts.len().to_string()]);
-}
-
-fn clear_seeds(host: &dyn Host) {
-    let Some(profile) = profile_of(host) else {
-        host.notice(notices::Tone::Problem, "no_profile", &[]);
-        return;
-    };
-    let _ = host.store_set(ALCHEMY_PROFILE, profile.as_bytes());
-    host.store_remove(ALCHEMY_SEEDS);
-    host.store_remove(ALCHEMY_SUBTRACTS);
-    host.notice(notices::Tone::Info, "seeds_cleared", &[]);
-}
-
-/// Finds a mix from the stored seeds and shows its search handle. It never queues anything.
-fn find_alchemy(host: &dyn Host) {
-    let Some(profile) = profile_of(host) else {
-        host.notice(notices::Tone::Problem, "no_profile", &[]);
-        return;
-    };
-    let state = load_alchemy(host, &profile);
-    if state.seeds.len() < MIN_SEEDS {
-        host.notice(notices::Tone::Problem, "need_seeds", &[MIN_SEEDS.to_string()]);
-        return;
-    }
-    if state.seeds.len() > MAX_SEEDS {
-        host.notice(notices::Tone::Problem, "too_many_seeds", &[MAX_SEEDS.to_string()]);
-        return;
-    }
-    let config = host.settings();
-    let body = match host.alchemy(&state.seeds, &state.subtracts, config.count, config.max_per_artist) {
-        Ok(body) => body,
-        Err(e) => {
-            host.log(&format!("resonanceAlchemy failed: {e}"));
-            host.notice(notices::Tone::Problem, "failed", &[]);
-            return;
-        }
-    };
-    let Some(similar) = parse_similar(&body) else {
-        host.log("resonanceAlchemy was refused or unreadable");
-        host.notice(notices::Tone::Problem, "failed", &[]);
-        return;
-    };
-    match similar.search {
-        Some(handle) => host.notice(notices::Tone::Info, "find_handle", &[handle]),
-        None => host.notice(notices::Tone::Problem, "no_handle", &[]),
     }
 }
 
@@ -588,18 +405,11 @@ fn path_from_now(host: &dyn Host, end: &Song) {
 }
 
 fn handle_action(host: &dyn Host, action: &str, items: &[Item]) {
-    match action {
-        "clear_seeds" => return clear_seeds(host),
-        "find_alchemy" => return find_alchemy(host),
-        _ => {}
-    }
     let Some(song) = items.iter().find_map(song_of) else { return };
     match action {
         "find_similar" => find_similar(host, song),
         "queue_similar" => queue_similar(host, song),
         "path_from_now" => path_from_now(host, song),
-        "add_seed" => add_seed(host, song),
-        "subtract_seed" => subtract_seed(host, song),
         _ => {}
     }
 }
@@ -613,8 +423,8 @@ impl Slots for ResonanceCompanion {
     }
 }
 
-/// The advanced rows, on their own page: counts asked of the server, shared by the similar-songs,
-/// path and alchemy actions.
+/// The advanced rows, on their own page: counts asked of the server, shared by the similar-songs and
+/// path actions.
 const ROWS: &[Row] = &[
     Row::new("note", RowKind::Note),
     Row::page(SETTINGS).hint("settings_hint").glyph(Glyph::Tune),
@@ -631,10 +441,6 @@ const MANIFEST: Manifest = Manifest {
         MenuAction::new("find_similar", Glyph::Search, &[ItemKind::Song]),
         MenuAction::new("queue_similar", Glyph::Add, &[ItemKind::Song]),
         MenuAction::new("path_from_now", Glyph::Play, &[ItemKind::Song]),
-        MenuAction::new("add_seed", Glyph::Add, &[ItemKind::Song]),
-        MenuAction::new("subtract_seed", Glyph::Tune, &[ItemKind::Song]),
-        MenuAction::new("clear_seeds", Glyph::Info, &[ItemKind::Song]),
-        MenuAction::new("find_alchemy", Glyph::Sparkle, &[ItemKind::Song]),
     ],
     category: Category::Playback,
     ..Manifest::new("fm.nori.personal.resonance-companion")
@@ -677,20 +483,15 @@ mod tests {
         format!(r#"{{"subsonic-response":{{"status":"ok","nori":{nori}}}}}"#).into_bytes()
     }
 
-    type AlchemyCall = (Vec<String>, Vec<String>, u32, u32);
-
     struct FakeHost {
         config: Cell<Config>,
         similar_body: Result<Vec<u8>, String>,
         path_body: Result<Vec<u8>, String>,
-        alchemy_body: Result<Vec<u8>, String>,
         nows: RefCell<VecDeque<Now>>,
         queues: RefCell<VecDeque<Vec<Queued>>>,
         profiles: RefCell<VecDeque<Option<String>>>,
         similar_calls: RefCell<Vec<(String, u32, u32, u32)>>,
         path_calls: RefCell<Vec<(String, String, u32, u32)>>,
-        alchemy_calls: RefCell<Vec<AlchemyCall>>,
-        store: RefCell<std::collections::HashMap<String, Vec<u8>>>,
         added: RefCell<Vec<Vec<String>>>,
         notices: RefCell<Vec<(notices::Tone, String, Vec<String>)>>,
     }
@@ -701,14 +502,11 @@ mod tests {
                 config: Cell::new(Config::defaults()),
                 similar_body: Ok(ok_nori(r#"{"ids":[],"search":"mix42"}"#)),
                 path_body: Ok(ok_nori(r#"{"ids":[],"connected":true}"#)),
-                alchemy_body: Ok(ok_nori(r#"{"ids":[],"search":"mix42"}"#)),
                 nows: RefCell::new(VecDeque::new()),
                 queues: RefCell::new(VecDeque::new()),
                 profiles: RefCell::new(VecDeque::new()),
                 similar_calls: Default::default(),
                 path_calls: Default::default(),
-                alchemy_calls: Default::default(),
-                store: Default::default(),
                 added: Default::default(),
                 notices: Default::default(),
             }
@@ -738,11 +536,6 @@ mod tests {
             self
         }
 
-        fn profile(self, profile: &str) -> FakeHost {
-            *self.profiles.borrow_mut() = VecDeque::from([Some(profile.to_string())]);
-            self
-        }
-
         fn kinds(&self) -> Vec<(notices::Tone, String)> {
             self.notices.borrow().iter().map(|(t, w, _)| (*t, w.clone())).collect()
         }
@@ -757,11 +550,6 @@ mod tests {
         fn path(&self, start: &str, end: &str, count: u32, max_per_artist: u32) -> Result<Vec<u8>, String> {
             self.path_calls.borrow_mut().push((start.into(), end.into(), count, max_per_artist));
             self.path_body.clone()
-        }
-
-        fn alchemy(&self, seeds: &[String], subtracts: &[String], count: u32, max_per_artist: u32) -> Result<Vec<u8>, String> {
-            self.alchemy_calls.borrow_mut().push((seeds.to_vec(), subtracts.to_vec(), count, max_per_artist));
-            self.alchemy_body.clone()
         }
 
         fn add_next(&self, ids: &[String]) -> Result<(), String> {
@@ -804,19 +592,6 @@ mod tests {
             self.config.get()
         }
 
-        fn store_get(&self, key: &str) -> Option<Vec<u8>> {
-            self.store.borrow().get(key).cloned()
-        }
-
-        fn store_set(&self, key: &str, value: &[u8]) -> Result<(), String> {
-            self.store.borrow_mut().insert(key.into(), value.to_vec());
-            Ok(())
-        }
-
-        fn store_remove(&self, key: &str) {
-            self.store.borrow_mut().remove(key);
-        }
-
         fn notice(&self, tone: notices::Tone, words: &str, args: &[String]) {
             self.notices.borrow_mut().push((tone, words.into(), args.to_vec()));
         }
@@ -857,7 +632,7 @@ mod tests {
     }
 
     #[test]
-    fn recommendations_drop_external_ids_duplicates_and_the_seed() {
+    fn recommendations_drop_external_ids_duplicates_and_the_current_song() {
         let ids = vec!["s2".into(), "ext-a".into(), "s1".into(), "s2".into(), "s3".into(), String::new()];
         assert_eq!(enqueueable(&ids, &["s1".into()], &["ext-known".into()]), vec!["s2", "s3"]);
         assert_eq!(enqueueable(&["ext-known".into()], &[], &["ext-known".into()]), Vec::<String>::new());
@@ -915,6 +690,13 @@ mod tests {
         assert!(!same_place(&before, &before.clone(), &Some("p1".into()), &Some("p2".into()), &queue, &queue));
         assert!(!same_place(&before, &Now { shuffle: true, ..before.clone() }, &Some("p1".into()), &Some("p1".into()), &queue, &queue));
         assert!(!same_place(&before, &before.clone(), &Some("p1".into()), &Some("p1".into()), &queue, &[queued("s2", false)]));
+    }
+
+    #[test]
+    fn the_menu_exports_only_find_queue_and_path_for_songs() {
+        let actions = MANIFEST.menu.iter().map(|action| action.id).collect::<Vec<_>>();
+        assert_eq!(actions, vec!["find_similar", "queue_similar", "path_from_now"]);
+        assert!(MANIFEST.menu.iter().all(|action| matches!(action.kinds, [ItemKind::Song])));
     }
 
     #[test]
@@ -1026,7 +808,7 @@ mod tests {
     }
 
     #[test]
-    fn external_songs_are_not_used_as_seeds() {
+    fn external_and_prefixed_songs_are_not_used_for_similar_songs() {
         let host = FakeHost::new().queue(vec![queued("ext-a", true)]).with_similar(r#"{"ids":["s2"],"search":"mix"}"#);
         handle_action(&host, "queue_similar", &[Item::Song(song("ext-a", true))]);
         assert!(host.added.borrow().is_empty());
@@ -1039,116 +821,6 @@ mod tests {
         assert_eq!(prefixed.kinds(), vec![(notices::Tone::Problem, "only_local".into())]);
     }
 
-    fn remember(host: &FakeHost, profile: &str, seeds: &[&str], subtracts: &[&str]) {
-        let state = Alchemy {
-            seeds: seeds.iter().map(|id| id.to_string()).collect(),
-            subtracts: subtracts.iter().map(|id| id.to_string()).collect(),
-        };
-        save_alchemy(host, profile, &state);
-    }
-
-    #[test]
-    fn alchemy_seed_lists_are_per_profile_and_cleared_when_it_changes() {
-        let host = FakeHost::new();
-        remember(&host, "p1", &["s1"], &["s9"]);
-        assert_eq!(load_alchemy(&host, "p1").seeds, vec!["s1"]);
-        assert_eq!(load_alchemy(&host, "p1").subtracts, vec!["s9"]);
-
-        assert_eq!(load_alchemy(&host, "p2"), Alchemy::default());
-        assert_eq!(load_alchemy(&host, "p1"), Alchemy::default());
-    }
-
-    #[test]
-    fn stored_alchemy_ids_are_local_and_capped() {
-        let host = FakeHost::new();
-        host.store_set(ALCHEMY_SEEDS, br#"["s1","EXT-a","INST:b","Resonance-Inst:c","s1","s2","s3","s4","s5","s6"]"#).unwrap();
-        assert_eq!(read_ids(&host, ALCHEMY_SEEDS), vec!["s1", "s2", "s3", "s4", "s5"]);
-    }
-
-    #[test]
-    fn adding_alchemy_seeds_rejects_duplicates_intersections_and_a_full_list() {
-        let host = FakeHost::new().profile("p1");
-        add_seed(&host, &song("s1", false));
-        add_seed(&host, &song("s2", false));
-        assert_eq!(host.kinds().last(), Some(&(notices::Tone::Info, "seed_added".into())));
-
-        add_seed(&host, &song("s1", false));
-        assert_eq!(host.kinds().last(), Some(&(notices::Tone::Problem, "seed_duplicate".into())));
-
-        subtract_seed(&host, &song("s2", false));
-        assert_eq!(host.kinds().last(), Some(&(notices::Tone::Problem, "seed_intersects".into())));
-
-        subtract_seed(&host, &song("s9", false));
-        add_seed(&host, &song("s9", false));
-        assert_eq!(host.kinds().last(), Some(&(notices::Tone::Problem, "seed_intersects".into())));
-
-        subtract_seed(&host, &song("s9", false));
-        assert_eq!(host.kinds().last(), Some(&(notices::Tone::Problem, "subtract_duplicate".into())));
-
-        add_seed(&host, &song("s3", false));
-        add_seed(&host, &song("s4", false));
-        add_seed(&host, &song("s5", false));
-        assert_eq!(load_alchemy(&host, "p1").seeds, vec!["s1", "s2", "s3", "s4", "s5"]);
-        add_seed(&host, &song("s6", false));
-        assert_eq!(host.kinds().last(), Some(&(notices::Tone::Problem, "seeds_full".into())));
-        assert_eq!(load_alchemy(&host, "p1").seeds.len(), MAX_SEEDS);
-
-        subtract_seed(&host, &song("t1", false));
-        assert_eq!(host.kinds().last(), Some(&(notices::Tone::Info, "subtract_added".into())));
-    }
-
-    #[test]
-    fn find_alchemy_sends_the_joined_lists_and_opens_the_search_handle() {
-        let host = FakeHost::new().profile("p1").settings(settings(7, 3, 5, 9)).with_alchemy(r#"{"ids":["s3","s4"],"search":"mixabc"}"#);
-        remember(&host, "p1", &["s1", "s2"], &["s9"]);
-        handle_action(&host, "find_alchemy", &[]);
-        assert_eq!(*host.alchemy_calls.borrow(), vec![(vec!["s1".to_string(), "s2".to_string()], vec!["s9".to_string()], 7, 3)]);
-        assert!(host.added.borrow().is_empty());
-        let notices = host.notices.borrow();
-        assert_eq!(notices.len(), 1);
-        assert_eq!(notices[0].0, notices::Tone::Info);
-        assert_eq!(notices[0].1, "find_handle");
-        assert_eq!(notices[0].2, vec!["mixabc".to_string()]);
-    }
-
-    #[test]
-    fn find_alchemy_needs_two_seeds() {
-        let host = FakeHost::new().profile("p1").with_alchemy(r#"{"ids":["s3"],"search":"mix"}"#);
-        remember(&host, "p1", &["s1"], &[]);
-        handle_action(&host, "find_alchemy", &[]);
-        assert!(host.alchemy_calls.borrow().is_empty());
-        assert_eq!(host.kinds(), vec![(notices::Tone::Problem, "need_seeds".into())]);
-    }
-
-    #[test]
-    fn external_and_placeholder_songs_are_never_alchemy_seeds() {
-        let host = FakeHost::new().profile("p1");
-        for bad in [song("ext-a", true), song("INST:b", false), song("Resonance-Inst:c", false)] {
-            handle_action(&host, "add_seed", &[Item::Song(bad)]);
-            assert_eq!(host.kinds().last(), Some(&(notices::Tone::Problem, "only_local".into())));
-        }
-        assert_eq!(load_alchemy(&host, "p1"), Alchemy::default());
-    }
-
-    #[test]
-    fn clear_seeds_empties_both_lists() {
-        let host = FakeHost::new().profile("p1");
-        remember(&host, "p1", &["s1", "s2"], &["s9"]);
-        handle_action(&host, "clear_seeds", &[]);
-        assert_eq!(host.kinds(), vec![(notices::Tone::Info, "seeds_cleared".into())]);
-        assert_eq!(load_alchemy(&host, "p1"), Alchemy::default());
-    }
-
-    #[test]
-    fn alchemy_actions_need_an_open_profile() {
-        let host = FakeHost::new().profiles(vec![None]);
-        handle_action(&host, "add_seed", &[Item::Song(song("s1", false))]);
-        handle_action(&host, "clear_seeds", &[]);
-        handle_action(&host, "find_alchemy", &[]);
-        assert!(host.alchemy_calls.borrow().is_empty());
-        assert_eq!(host.kinds(), vec![(notices::Tone::Problem, "no_profile".into()); 3]);
-    }
-
     impl FakeHost {
         fn with_similar(mut self, nori: &str) -> FakeHost {
             self.similar_body = Ok(ok_nori(nori));
@@ -1157,11 +829,6 @@ mod tests {
 
         fn with_path(mut self, nori: &str) -> FakeHost {
             self.path_body = Ok(ok_nori(nori));
-            self
-        }
-
-        fn with_alchemy(mut self, nori: &str) -> FakeHost {
-            self.alchemy_body = Ok(ok_nori(nori));
             self
         }
     }
