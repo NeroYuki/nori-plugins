@@ -69,10 +69,15 @@ def section(wasm, name):
 
 
 def manifest(wasm):
-    """The id, version, API version, extension point bits, hosts and category the SDK's plugin! wrote."""
+    """The id, version, API version, extension point bits, hosts and category the SDK's plugin! wrote.
+
+    Reads format 2 (and older format 1 sections): groups after a plugin's last are absent, and the
+    category defaults to Other when the section predates it."""
     b = section(wasm, "nori:plugin")
     if b is None:
         sys.exit("no nori:plugin section: built without the SDK's plugin!")
+    if not b or b[0] not in (1, 2):
+        sys.exit("unreadable nori:plugin manifest")
     at = 1
     def take(n):
         nonlocal at
@@ -93,14 +98,17 @@ def manifest(wasm):
     for _ in range(u16()):  # menu actions: id, glyph, kinds
         text(), take(1), take(u16())
     take(u16())  # places
-    for _ in range(u16()):  # devices: name, service, vendor
-        text(), text(), take(4)
-    take(u16()), take(u16()), take(u16())  # permissions, hooks, wakes
-    texts(), take(4)  # commands, the cache's quota
-    for _ in range(u16()):  # assets: name, url, size, sha256
-        text(), text(), take(8), text()
-    for _ in range(u16()):  # each row's page and glyph
-        text(), take(1)
+    if at < len(b):  # absent from a plugin built before devices
+        for _ in range(u16()):  # devices: name, service, vendor
+            text(), text(), take(4)
+    if at < len(b):  # a plugin built before the remaining fields ends here
+        take(u16()), take(u16()), take(u16())  # permissions, hooks, wakes
+        texts(), take(4)  # commands, the cache's quota
+        for _ in range(u16()):  # assets: name, url, size, sha256
+            text(), text(), take(8), text()
+    if at < len(b):  # each row's page and glyph, from API 5 on
+        for _ in range(u16()):
+            text(), take(1)
     # Absent from a plugin built before categories, which is Other.
     category = CATEGORIES[min(b[at], len(CATEGORIES) - 1)] if at < len(b) else CATEGORIES[-1]
     return plugin_id, version, api, bits, net, category
@@ -129,7 +137,7 @@ REPO = "https://github.com/norifm/nori-plugins"
 # nori's `section::CATEGORIES`, in the order the SDK writes them.
 CATEGORIES = ["service", "device", "playback", "other"]
 # nori's `POINTS`, in the order of its manifest's bits.
-POINTS = ["lifecycle", "hooks", "provider", "sound-stage", "preparation", "automix", "deciders", "slots", "device-control", "lyrics", "scrobbler"]
+POINTS = ["lifecycle", "hooks", "provider", "sound-stage", "preparation", "automix", "deciders", "slots", "device-control", "lyrics", "scrobbler", "notification", "account", "onboard-eq"]
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 release = "--release" in sys.argv

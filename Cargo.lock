@@ -173,7 +173,7 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 
 [[package]]
 name = "lyrics-controls"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",
@@ -187,7 +187,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "music-assistant"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",
@@ -195,8 +195,8 @@ dependencies = [
 
 [[package]]
 name = "nori-plugin-sdk"
-version = "1.3.3"
-source = "git+https://github.com/norifm/nori#5c37653816e870b8721e775da54d936ed8326e5c"
+version = "1.3.7"
+source = "git+https://github.com/norifm/nori?rev=4b84533c2156b2fd7a8bccbd6772fd87ebeabbff#4b84533c2156b2fd7a8bccbd6772fd87ebeabbff"
 dependencies = [
  "wit-bindgen",
  "wit-parser",
@@ -216,14 +216,14 @@ checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 
 [[package]]
 name = "playback-controls"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "nori-plugin-sdk",
 ]
 
 [[package]]
 name = "presence-relay"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",
@@ -259,7 +259,7 @@ dependencies = [
 
 [[package]]
 name = "resonance-companion"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",
@@ -267,7 +267,7 @@ dependencies = [
 
 [[package]]
 name = "resonance-dj"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",
@@ -275,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "resonance-studio"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "nori-plugin-sdk",
  "serde_json",

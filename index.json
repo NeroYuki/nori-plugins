@@ -23,6 +23,15 @@
       "category": "playback",
       "versions": [
         {
+          "version": "0.2.0",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.2.0/lyrics-controls-0.2.0.noriplugin",
+          "sha256": "7215568275a8210dd3192bfab2a691b446436254596c991ea22947226f1ba6a9",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "a95ce06514f22217645ccbb3872b71d9a070e0344f7f5943c3b79c135010714aa265db3b500719b95d3c90ec86a0e01113e24bc5f815b3b79879eee3df8bdb03"
+        },
+        {
           "version": "0.1.0",
           "api": 7,
           "released": "2026-12-13",
@@ -32,9 +41,9 @@
           "signature": "3a4b13acd2ac9e0831de638cee4e6d9e8fcb5be17a54b143027fd217ca5e2b6a0cc20e8687552490f08e974e10be622a5449809926dd7b2871f66741ba1c8603"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/lyrics-controls",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/lyrics-controls/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/lyrics-controls/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/lyrics-controls",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/lyrics-controls/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/lyrics-controls/icon.png"
     },
     {
       "id": "fm.nori.personal.music-assistant",
@@ -59,6 +68,15 @@
       "category": "playback",
       "versions": [
         {
+          "version": "0.2.0",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.2.0/music-assistant-0.2.0.noriplugin",
+          "sha256": "020f70d73b3c979a4262ae682ec007619bad1a9b895605aff17b226c4d94a107",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "76e3e47ac07be8cd786b543bac006d68634a679e781867e8f586b16533bb3ebb819ad20dafc86b3494341839346813c55e97c4fda44f934d8bc9e56b5fe64a0d"
+        },
+        {
           "version": "0.1.0",
           "api": 7,
           "released": "2026-12-13",
@@ -68,9 +86,9 @@
           "signature": "e44ad33eded822b643b24f063ee0a002468b70226f47b0e4d123bbf88eabccc3a1ad1c75354b901a1d168832ab4d8e9fb7f1ba671c190adf7ee0132e00a77d09"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/music-assistant",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/music-assistant/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/music-assistant/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/music-assistant",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/music-assistant/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/music-assistant/icon.png"
     },
     {
       "id": "fm.nori.personal.playback-controls",
@@ -90,6 +108,15 @@
       "category": "playback",
       "versions": [
         {
+          "version": "0.2.0",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.2.0/playback-controls-0.2.0.noriplugin",
+          "sha256": "7311411db2a901083e1235cacbea67497960a81668bdbbd7db1f3a2ccfaea2cb",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "36c27abf7bc18032c10255e21d48dd3be5fc8114109c42632ab6c54dd10b2d801c6cdd303a60afe7913205527a0901a5aaa931a761750dffdc36fa8b8123c203"
+        },
+        {
           "version": "0.1.0",
           "api": 7,
           "released": "2026-12-13",
@@ -99,9 +126,9 @@
           "signature": "b83be70f1f59bb97466b21dc4be7134d43023e51d7e84d84690241ad2075434a96544d4b3f2b58461eb7be01c3fc49e28ec6fbbe3d016fbff403719d7be74c0e"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/playback-controls",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/playback-controls/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/playback-controls/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/playback-controls",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/playback-controls/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/playback-controls/icon.png"
     },
     {
       "id": "fm.nori.personal.presence-relay",
@@ -128,6 +155,15 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.2.0",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.2.0/presence-relay-0.2.0.noriplugin",
+          "sha256": "06db753e9475f8404dd51b522ba0ca25262c9e0e7312665af953873849447e5f",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "35caf587b2bfd35d562f01409a4bc503f841541cceca444501f818cfce499c43c6256fba8f29d724217556eea1ece6a1838efde104c386288c0aeeade6fd8804"
+        },
+        {
           "version": "0.1.1",
           "api": 7,
           "released": "2026-12-15",
@@ -146,9 +182,9 @@
           "signature": "5b53d0a999334be0cc43e4c23efb386f3e17c3a734675ae411127ffd2cbc67b0c9f93d0de7638f7d258507bf988d329f1a2e70914eb17a0f4a0c6861add7ff00"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/presence-relay-v0.1.1/presence-relay",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/presence-relay-v0.1.1/presence-relay/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/presence-relay-v0.1.1/presence-relay/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/presence-relay",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/presence-relay/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/presence-relay/icon.png"
     },
     {
       "id": "fm.nori.personal.resonance-companion",
@@ -170,6 +206,15 @@
       "category": "playback",
       "versions": [
         {
+          "version": "0.2.0",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.2.0/resonance-companion-0.2.0.noriplugin",
+          "sha256": "fd12079e86692c08a3629d2528dace7d3876c12485e8baec9bfc3f6be888938e",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "b1dd08ef23f94640d43c16ce92d3ff801569c20b12391cb15c1213abf28d9c8f8e624c5d420e342e8e8af07331de3bf834ba711718da01c75ec80c7a5501080b"
+        },
+        {
           "version": "0.1.0",
           "api": 7,
           "released": "2026-12-13",
@@ -179,9 +224,9 @@
           "signature": "628eb131a9d2bb4dbd152b8f7305344e1c464b27da93c9000ea210a1fd04c56d9e9c1cb85700555f375bee5aa7f60bd94ecc8430103141133a75d14d221bc401"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/resonance-companion",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-companion/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-companion/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/resonance-companion",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-companion/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-companion/icon.png"
     },
     {
       "id": "fm.nori.personal.resonance-dj",
@@ -200,6 +245,15 @@
       "category": "playback",
       "versions": [
         {
+          "version": "0.2.0",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.2.0/resonance-dj-0.2.0.noriplugin",
+          "sha256": "8336e367c4b9831248f43a4c7551924a104dab57a9a42d7bd4861db019128b71",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "cb0df5a2615022ac6f7bc827d2c2fe838d94d655864339a0c0660d94c7b48cf3e0517c155bb577630386b652567816fb39b63a77e1da43a5bf6b76abb2a6c10d"
+        },
+        {
           "version": "0.1.0",
           "api": 7,
           "released": "2026-12-13",
@@ -209,9 +263,9 @@
           "signature": "d9cdd40c17d44c7a80b8259d284fced2836d9a59c1a520cdfad3beeb0eb6d1f885875e694584aac3b8be501e48ebde7db17935169bb9df70590d0d663525c801"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/resonance-dj",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-dj/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-dj/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/resonance-dj",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-dj/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-dj/icon.png"
     },
     {
       "id": "fm.nori.personal.resonance-studio",
@@ -236,6 +290,15 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.2.0",
+          "api": 10,
+          "released": "2026-12-15",
+          "url": "https://github.com/NeroYuki/nori-plugins/releases/download/personal-v0.2.0/resonance-studio-0.2.0.noriplugin",
+          "sha256": "85ae222e03ed7c3455489add9e197e7ce1189f54c0eee46afe0b8be88cce9ae9",
+          "key": "3fc1ce0d4bac384117d88cfa535629ffdbf07b3b0841135c4c5588aa1d0a5139",
+          "signature": "f042ce50b3461f92ad08f91fed167feccd83be126938c6078d0bf2eb1d05dce4c588cd791e77a423cce82b2416be301ba39200aff94fc5d468aad77ed186620b"
+        },
+        {
           "version": "0.1.0",
           "api": 7,
           "released": "2026-12-13",
@@ -245,9 +308,9 @@
           "signature": "e63f6a18c94f029fcfb68cf2b469a42248d6f1a0ff2eb5da5d97130799d9b2a51fd8d9c41ca9d0d9ed206205de0162ffa6dbcfc5dc990e9197add7d7e72c320f"
         }
       ],
-      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.1.0/resonance-studio",
-      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-studio/README.md",
-      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.1.0/resonance-studio/icon.png"
+      "source": "https://github.com/NeroYuki/nori-plugins/tree/personal-v0.2.0/resonance-studio",
+      "readme": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-studio/README.md",
+      "icon": "https://raw.githubusercontent.com/NeroYuki/nori-plugins/personal-v0.2.0/resonance-studio/icon.png"
     }
   ]
 }

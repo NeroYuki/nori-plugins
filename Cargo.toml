@@ -7,9 +7,8 @@ edition = "2021"
 license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
-# nori's SDK (norifm/nori, crates/plugin-sdk), at the commit Cargo.lock names; `cargo update -p nori-plugin-sdk`
-# moves it to nori's newest.
-nori-plugin-sdk = { git = "https://github.com/norifm/nori" }
+# nori's SDK (norifm/nori, crates/plugin-sdk), pinned to the API 10 source revision.
+nori-plugin-sdk = { git = "https://github.com/norifm/nori", rev = "4b84533c2156b2fd7a8bccbd6772fd87ebeabbff" }
 
 [profile.release]
 opt-level = 3
